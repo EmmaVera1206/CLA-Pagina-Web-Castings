@@ -1,0 +1,31 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.rsuser
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Rider
+.idea/
+
+# Logs
+*.log
+
+# User secrets
+secrets.json
+
+# Uploads locales
+wwwroot/uploads/*
+!wwwroot/uploads/.gitkeep
+!wwwroot/uploads/actors/
+!wwwroot/uploads/actors/.gitkeep
+!wwwroot/uploads/actors/photos/
+!wwwroot/uploads/actors/photos/.gitkeep
+!wwwroot/uploads/actors/cv/
+!wwwroot/uploads/actors/cv/.gitkeep

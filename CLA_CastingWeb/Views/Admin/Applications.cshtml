@@ -1,0 +1,139 @@
+﻿@model IEnumerable<CLA_CastingWeb.Models.CastingApplication>
+
+@{
+    ViewData["Title"] = "Postulaciones";
+
+    string? castingTitle = ViewBag.CastingTitle as string;
+}
+
+<section class="section-padding">
+    <div class="container">
+        <div class="mb-4">
+            <p class="section-kicker">Administración</p>
+
+            @if (!string.IsNullOrEmpty(castingTitle))
+            {
+                <h1 class="section-title">Postulaciones para: @castingTitle</h1>
+            }
+            else
+            {
+                <h1 class="section-title">Postulaciones recibidas</h1>
+            }
+
+            <p class="text-muted">
+                Revisa las aplicaciones enviadas por los actores.
+            </p>
+        </div>
+
+        <partial name="_TempDataMessages" />
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (string.IsNullOrEmpty(castingTitle))
+        {
+            <div class="info-card mb-4">
+                <form asp-controller="Admin" asp-action="Applications" method="get">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label">Buscar</label>
+                            <input type="text" name="search" value="@ViewBag.Search" class="form-control"
+                                   placeholder="Nombre del actor o casting" />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Estado</label>
+                            <select name="estado" class="form-select">
+                                <option value="">Todos</option>
+                                <option value="Pendiente" selected="@(ViewBag.Estado == "Pendiente")">Pendiente</option>
+                                <option value="EnRevision" selected="@(ViewBag.Estado == "EnRevision")">En revisión</option>
+                                <option value="Aceptada" selected="@(ViewBag.Estado == "Aceptada")">Aceptada</option>
+                                <option value="Rechazada" selected="@(ViewBag.Estado == "Rechazada")">Rechazada</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-cla-primary w-100">
+                                Filtrar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        }
+
+        @if (Model.Any())
+        {
+            <div class="info-card">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Actor</th>
+                                <th>Casting</th>
+                                <th>Estado</th>
+                                <th>Fecha postulación</th>
+                                <th>Fecha revisión</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var application in Model)
+                            {
+                                <tr>
+                                    <td>@application.ActorProfile?.NombreCompleto</td>
+                                    <td>@application.CastingCall?.Titulo</td>
+                                    <td>
+                                        @if (application.Estado == CLA_CastingWeb.Enums.ApplicationStatus.Aceptada)
+                                        {
+                                            <span class="badge bg-success">Aceptada</span>
+                                        }
+                                        else if (application.Estado == CLA_CastingWeb.Enums.ApplicationStatus.Rechazada)
+                                        {
+                                            <span class="badge bg-danger">Rechazada</span>
+                                        }
+                                        else if (application.Estado == CLA_CastingWeb.Enums.ApplicationStatus.EnRevision)
+                                        {
+                                            <span class="badge bg-info text-dark">En revisión</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">Pendiente</span>
+                                        }
+                                    </td>
+                                    <td>@application.FechaPostulacion.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>@(application.FechaRevision?.ToString("dd/MM/yyyy HH:mm") ?? "Sin revisar")</td>
+                                    <td class="text-end">
+                                        <a asp-controller="Admin" asp-action="ApplicationDetails" asp-route-id="@application.Id" class="btn btn-sm btn-outline-dark">
+                                            Revisar
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="info-card text-center">
+                <h3>No hay postulaciones</h3>
+                <p class="text-muted mb-0">
+                    Cuando los actores se postulen a castings, aparecerán aquí.
+                </p>
+            </div>
+        }
+
+        <div class="mt-4">
+            <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-cla-outline">
+                Volver al panel
+            </a>
+        </div>
+    </div>
+</section>

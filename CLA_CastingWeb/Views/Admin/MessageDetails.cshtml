@@ -1,0 +1,61 @@
+﻿@model CLA_CastingWeb.Models.ContactMessage
+
+@{
+    ViewData["Title"] = "Detalle del mensaje";
+}
+
+<section class="section-padding">
+    <div class="container">
+        <div class="mb-4">
+            <p class="section-kicker">Mensaje de contacto</p>
+            <h1 class="section-title">@Model.Nombre</h1>
+            <p class="text-muted">
+                Mensaje enviado desde la página pública.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="dark-card">
+                    <h4 class="text-gold">Datos del contacto</h4>
+
+                    <p><strong>Nombre:</strong> @Model.Nombre</p>
+                    <p><strong>Correo:</strong> @Model.Correo</p>
+                    <p><strong>Teléfono:</strong> @(Model.Telefono ?? "Sin teléfono")</p>
+                    <p><strong>Fecha:</strong> @Model.FechaEnvio.ToString("dd/MM/yyyy HH:mm")</p>
+                    <p class="mb-0"><strong>Estado:</strong> @(Model.Leido ? "Leído" : "Nuevo")</p>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="info-card">
+                    <h3>Mensaje</h3>
+
+                    <p style="white-space: pre-line;">
+                        @Model.Mensaje
+                    </p>
+
+                    <div class="d-flex gap-3 flex-wrap mt-4">
+                        <a href="mailto:@Model.Correo" class="btn btn-cla-primary">
+                            Responder por correo
+                        </a>
+
+                        <form asp-controller="Admin" asp-action="DeleteMessage" asp-route-id="@Model.Id" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline-danger"
+                                    onclick="return confirm('¿Seguro que deseas eliminar este mensaje?');">
+                                Eliminar mensaje
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a asp-controller="Admin" asp-action="Messages" class="btn btn-cla-outline">
+                Volver a mensajes
+            </a>
+        </div>
+    </div>
+</section>

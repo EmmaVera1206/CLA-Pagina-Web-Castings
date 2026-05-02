@@ -1,0 +1,181 @@
+﻿@model IEnumerable<CLA_CastingWeb.Models.Episode>
+
+@{
+    ViewData["Title"] = "Inicio";
+    var castings = ViewBag.Castings as List<CLA_CastingWeb.Models.CastingCall>;
+}
+
+<section class="hero-section">
+    <div class="container">
+        <div class="col-lg-9">
+            <p class="section-kicker">Convocatorias oficiales de casting</p>
+
+            <h1 class="hero-title">
+                Cuando los Ángeles Caen
+            </h1>
+
+            <p class="hero-subtitle mt-4">
+                Plataforma oficial para talentos interesados en participar en historias dramáticas,
+                humanas y emocionalmente intensas producidas para televisión.
+            </p>
+
+            <div class="mt-4 d-flex flex-wrap gap-3">
+                <a asp-controller="Castings" asp-action="Index" class="btn btn-cla-primary">
+                    Ver castings disponibles
+                </a>
+
+                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-cla-outline">
+                    Registrarme como actor
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <p class="section-kicker">Sobre el programa</p>
+
+                <h2 class="section-title">
+                    Historias humanas, intensas y conmovedoras
+                </h2>
+
+                <p>
+                    El programa está enfocado en historias dramáticas y humanas donde los participantes
+                    interpretan situaciones emocionales relacionadas con conflictos personales, familiares
+                    y sociales.
+                </p>
+
+                <p>
+                    El objetivo es conectar con la audiencia a través de actuaciones realistas,
+                    mostrando el lado más vulnerable del ser humano.
+                </p>
+
+                <a asp-controller="Home" asp-action="About" class="btn btn-cla-primary mt-3">
+                    Conocer más
+                </a>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="dark-card">
+                    <h3 class="text-gold">¿Quieres participar?</h3>
+
+                    <p class="mt-3">
+                        Si tienes interés en actuación, disponibilidad para grabar en Monterrey
+                        y capacidad para expresar emociones frente a cámara, puedes formar parte
+                        del proceso de casting.
+                    </p>
+
+                    <ul class="mt-3">
+                        <li>Registro en línea</li>
+                        <li>Revisión de perfil</li>
+                        <li>Audición presencial o virtual</li>
+                        <li>Selección final</li>
+                        <li>Grabación del capítulo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-cla-dark text-white">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <p class="section-kicker">Convocatorias</p>
+                <h2 class="text-white fw-bold">Castings recientes</h2>
+            </div>
+
+            <a asp-controller="Castings" asp-action="Index" class="btn btn-cla-outline">
+                Ver todos
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @if (castings != null && castings.Any())
+            {
+                foreach (var casting in castings)
+                {
+                    <div class="col-md-4">
+                        <div class="casting-card">
+                            <div class="casting-card-body">
+                                <span class="badge-cla">@casting.EstadoCasting</span>
+
+                                <h4 class="mt-3 text-dark">@casting.Titulo</h4>
+
+                                <p class="text-muted">
+                                    @(casting.Descripcion.Length > 120
+                                                                ? casting.Descripcion.Substring(0, 120) + "..."
+                                                                : casting.Descripcion)
+                        </p>
+
+                                <a asp-controller="Castings" asp-action="Details" asp-route-id="@casting.Id" class="btn btn-cla-primary">
+                                    Ver detalles
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                        }
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="dark-card">
+                        <p class="mb-0">
+                            Por el momento no hay castings publicados. Vuelve pronto para consultar nuevas convocatorias.
+                        </p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <p class="section-kicker">Capítulos</p>
+                <h2 class="section-title">Capítulos lanzados</h2>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var episode in Model)
+                {
+                    <div class="col-md-4">
+                        <div class="info-card">
+                            <h4>@episode.Titulo</h4>
+
+                            <p class="text-muted">
+                                @episode.Descripcion
+                            </p>
+
+                            @if (!string.IsNullOrEmpty(episode.VideoUrl))
+                            {
+                                <a href="@episode.VideoUrl" target="_blank" class="btn btn-cla-primary">
+                                    Ver capítulo
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="info-card">
+                        <p class="mb-0">
+                            Próximamente se mostrarán capítulos y contenido relacionado con el programa.
+                        </p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

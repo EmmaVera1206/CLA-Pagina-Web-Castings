@@ -1,0 +1,215 @@
+﻿@model CLA_CastingWeb.Models.ActorProfile
+
+@{
+    ViewData["Title"] = "Detalle del actor";
+}
+
+<section class="section-padding">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <p class="section-kicker">Perfil del actor</p>
+                <h1 class="section-title">@Model.NombreCompleto</h1>
+                <p class="text-muted mb-0">
+                    Información completa del actor registrada en la plataforma.
+                </p>
+            </div>
+
+            <form asp-controller="Admin" asp-action="ToggleActorStatus" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+
+                @if (Model.Activo)
+                {
+                    <button type="submit" class="btn btn-outline-danger"
+                            onclick="return confirm('¿Seguro que deseas desactivar este actor?');">
+                        Desactivar actor
+                    </button>
+                }
+                else
+                {
+                    <button type="submit" class="btn btn-cla-primary"
+                            onclick="return confirm('¿Seguro que deseas activar este actor?');">
+                        Activar actor
+                    </button>
+                }
+            </form>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="dark-card">
+                    <h4 class="text-gold">Estado del perfil</h4>
+
+                    <p><strong>Estado:</strong> @Model.EstadoActor</p>
+                    <p><strong>Activo:</strong> @(Model.Activo ? "Sí" : "No")</p>
+                    <p><strong>Airtable:</strong> @(Model.AirtableCompletado ? "Completado" : "Pendiente")</p>
+                    <p class="mb-0"><strong>Registro:</strong> @Model.FechaCreacion.ToString("dd/MM/yyyy")</p>
+                </div>
+
+                <div class="info-card mt-4">
+                    <h4>Material de casting</h4>
+
+                    <p>
+                        <strong>Foto rostro:</strong><br />
+                        @if (!string.IsNullOrEmpty(Model.FotoRostroUrl))
+                        {
+                            if (Model.FotoRostroUrl.EndsWith(".jpg") ||
+                            Model.FotoRostroUrl.EndsWith(".jpeg") ||
+                            Model.FotoRostroUrl.EndsWith(".png") ||
+                            Model.FotoRostroUrl.EndsWith(".webp"))
+                            {
+                                <img src="@Model.FotoRostroUrl" alt="Foto de rostro" class="profile-material-img mt-2" />
+                            }
+
+                            <a href="@Model.FotoRostroUrl" target="_blank" class="d-block mt-2">Ver foto</a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No agregado</span>
+                        }
+                    </p>
+
+                    <p>
+                        <strong>Foto cuerpo completo:</strong><br />
+                        @if (!string.IsNullOrEmpty(Model.FotoCuerpoUrl))
+                        {
+                            if (Model.FotoCuerpoUrl.EndsWith(".jpg") ||
+                            Model.FotoCuerpoUrl.EndsWith(".jpeg") ||
+                            Model.FotoCuerpoUrl.EndsWith(".png") ||
+                            Model.FotoCuerpoUrl.EndsWith(".webp"))
+                            {
+                                <img src="@Model.FotoCuerpoUrl" alt="Foto de cuerpo completo" class="profile-material-img mt-2" />
+                            }
+
+                            <a href="@Model.FotoCuerpoUrl" target="_blank" class="d-block mt-2">Ver foto</a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No agregado</span>
+                        }
+                    </p>
+
+                    <p>
+                        <strong>Video presentación:</strong><br />
+                        @if (!string.IsNullOrEmpty(Model.VideoPresentacionUrl))
+                        {
+                            <a href="@Model.VideoPresentacionUrl" target="_blank">Ver video</a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No agregado</span>
+                        }
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>CV artístico:</strong><br />
+                        @if (!string.IsNullOrEmpty(Model.CvArtisticoUrl))
+                        {
+                            <a href="@Model.CvArtisticoUrl" target="_blank">Ver CV</a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No agregado</span>
+                        }
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="info-card mb-4">
+                    <h3>Datos personales</h3>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <p><strong>Edad:</strong> @Model.Edad</p>
+                            <p><strong>Fecha de nacimiento:</strong> @Model.FechaNacimiento.ToString("dd/MM/yyyy")</p>
+                            <p><strong>Teléfono:</strong> @Model.Telefono</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <p><strong>Correo:</strong> @Model.Correo</p>
+                            <p><strong>Ciudad:</strong> @Model.Ciudad</p>
+                            <p><strong>Estado:</strong> @Model.Estado</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card mb-4">
+                    <h3>Datos físicos</h3>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <p><strong>Estatura:</strong> @(Model.Estatura ?? "No especificado")</p>
+                            <p><strong>Complexión:</strong> @(Model.Complexion ?? "No especificado")</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <p><strong>Color de ojos:</strong> @(Model.ColorOjos ?? "No especificado")</p>
+                            <p><strong>Color de cabello:</strong> @(Model.ColorCabello ?? "No especificado")</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card mb-4">
+                    <h3>Experiencia y habilidades</h3>
+
+                    <p><strong>Experiencia:</strong> @(Model.TieneExperiencia ? "Sí" : "No")</p>
+
+                    <p>
+                        <strong>Descripción:</strong><br />
+                        @(string.IsNullOrEmpty(Model.DescripcionExperiencia) ? "No especificado" : Model.DescripcionExperiencia)
+                    </p>
+
+                    <p>
+                        <strong>Habilidades:</strong><br />
+                        @(string.IsNullOrEmpty(Model.Habilidades) ? "No especificado" : Model.Habilidades)
+                    </p>
+
+                    <p>
+                        <strong>Redes sociales:</strong><br />
+                        @(string.IsNullOrEmpty(Model.RedesSociales) ? "No especificado" : Model.RedesSociales)
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Disponibilidad:</strong><br />
+                        @(string.IsNullOrEmpty(Model.DisponibilidadHorario) ? "No especificado" : Model.DisponibilidadHorario)
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Habilidades especiales</h3>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <p><strong>Conduce auto:</strong> @(Model.SabeConducirAuto ? "Sí" : "No")</p>
+                            <p><strong>Conduce moto:</strong> @(Model.SabeConducirMoto ? "Sí" : "No")</p>
+                            <p><strong>Anda en bici:</strong> @(Model.SabeAndarBici ? "Sí" : "No")</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <p><strong>Usa patines:</strong> @(Model.SabeUsarPatines ? "Sí" : "No")</p>
+                            <p><strong>Acepta escenas de beso:</strong> @(Model.AceptaEscenasBeso ? "Sí" : "No")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-3 flex-wrap">
+            <a asp-controller="Admin" asp-action="Actors" class="btn btn-cla-outline">
+                Volver a actores
+            </a>
+
+            <a href="mailto:@Model.Correo" class="btn btn-cla-primary">
+                Enviar correo
+            </a>
+        </div>
+    </div>
+</section>

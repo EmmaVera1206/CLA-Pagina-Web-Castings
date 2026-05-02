@@ -1,0 +1,180 @@
+﻿@model CLA_CastingWeb.Models.ActorProfile?
+
+@{
+    ViewData["Title"] = "Panel del Actor";
+    bool hasProfile = ViewBag.HasProfile ?? false;
+    string profileStatus = ViewBag.ProfileStatus ?? "Sin perfil";
+    bool airtableCompletado = ViewBag.AirtableCompletado ?? false;
+    bool actorActivo = ViewBag.ActorActivo ?? true;
+}
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4 align-items-center mb-4">
+            <div class="col-lg-8">
+                <p class="section-kicker">Panel del actor</p>
+                <h1 class="section-title">Bienvenido a tu espacio de casting</h1>
+                <p class="text-muted">
+                    Desde aquí podrás administrar tu perfil, revisar castings disponibles y consultar tus postulaciones.
+                </p>
+            </div>
+
+            <partial name="_TempDataMessages" />
+
+            @if (!actorActivo)
+            {
+                <div class="alert alert-danger">
+                    Tu perfil se encuentra inactivo. Por el momento no puedes postularte a castings.
+                    Contacta a producción para más información.
+                </div>
+            }
+
+            <div class="col-lg-4">
+                <div class="dark-card">
+                    <h5 class="text-gold">Estado del perfil</h5>
+                    <p class="mb-2">@profileStatus</p>
+
+                    @if (hasProfile)
+                    {
+                        <span class="badge bg-success">Perfil creado</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Perfil pendiente</span>
+                    }
+
+                    @if (airtableCompletado)
+                    {
+                        <span class="badge bg-success mt-2">Airtable completado</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary mt-2">Airtable pendiente</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["InfoMessage"] != null)
+        {
+            <div class="alert alert-info">
+                @TempData["InfoMessage"]
+            </div>
+        }
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="info-card text-center">
+                    <h3 class="text-gold">@ViewBag.TotalPostulaciones</h3>
+                    <p class="mb-0">Postulaciones</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="info-card text-center">
+                    <h3 class="text-gold">@ViewBag.PostulacionesPendientes</h3>
+                    <p class="mb-0">Pendientes</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="info-card text-center">
+                    <h3 class="text-gold">@ViewBag.PostulacionesAceptadas</h3>
+                    <p class="mb-0">Aceptadas</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="info-card text-center">
+                    <h3 class="text-gold">@ViewBag.PostulacionesRechazadas</h3>
+                    <p class="mb-0">Rechazadas</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h4>Mi perfil</h4>
+                    <p>
+                        Completa o actualiza tus datos personales, físicos, experiencia, habilidades y material de casting.
+                    </p>
+
+                    @if (hasProfile)
+                    {
+                        <a asp-controller="Actor" asp-action="Profile" class="btn btn-cla-primary">
+                            Ver mi perfil
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Actor" asp-action="EditProfile" class="btn btn-cla-primary">
+                            Crear mi perfil
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h4>Castings disponibles</h4>
+                    <p>
+                        Consulta las convocatorias abiertas y postúlate cuando tu perfil esté completo.
+                    </p>
+
+                    @if (actorActivo)
+                    {
+                        <a asp-controller="Castings" asp-action="Index" class="btn btn-cla-primary">
+                            Ver castings
+                        </a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary" disabled>
+                            Perfil inactivo
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h4>Mis postulaciones</h4>
+                    <p>
+                        Revisa si tus aplicaciones están pendientes, aceptadas o rechazadas.
+                    </p>
+
+                    <a asp-controller="Actor" asp-action="MyApplications" class="btn btn-cla-primary">
+                        Ver mis postulaciones
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="dark-card mt-5">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-8">
+                    <h3 class="text-gold">Formulario externo de Airtable</h3>
+                    <p class="mb-0">
+                        Además de completar tu perfil en esta plataforma, producción puede solicitar que contestes
+                        un formulario externo para quedar registrado en su base de talentos.
+                    </p>
+                </div>
+
+                <div class="col-lg-4 text-lg-end">
+                    <a href="https://airtable.com/applVRBgc0y2VTD6j/paguvXjPy7vdBOWGM/form" target="_blank" class="btn btn-cla-primary">
+                        Abrir formulario externo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

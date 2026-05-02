@@ -1,0 +1,91 @@
+﻿@model CLA_CastingWeb.Models.ContactMessage
+
+@{
+    ViewData["Title"] = "Contacto";
+}
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <p class="section-kicker">Contacto</p>
+
+                <h1 class="section-title">
+                    Contacto con producción
+                </h1>
+
+                <p>
+                    Para dudas relacionadas con castings, registro de talentos o información general del programa,
+                    puedes comunicarte con producción.
+                </p>
+
+                <div class="info-card mt-4">
+                    <h4>Datos de contacto</h4>
+
+                    <p class="mb-2">
+                        <strong>Teléfono:</strong> +52 81 2384 2048
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Correo:</strong> clactalentos@gmail.com
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Ubicación:</strong> Atención por medios digitales y contacto directo con producción.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="info-card">
+                    <h3>Enviar mensaje</h3>
+
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success mt-3">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+
+                    <form asp-action="Contact" method="post" class="mt-4">
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Nombre" class="form-label">Nombre completo</label>
+                            <input asp-for="Nombre" class="form-control" />
+                            <span asp-validation-for="Nombre" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Correo" class="form-label">Correo electrónico</label>
+                            <input asp-for="Correo" class="form-control" />
+                            <span asp-validation-for="Correo" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Telefono" class="form-label">Teléfono</label>
+                            <input asp-for="Telefono" class="form-control" />
+                            <span asp-validation-for="Telefono" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Mensaje" class="form-label">Mensaje</label>
+                            <textarea asp-for="Mensaje" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="Mensaje" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-cla-primary">
+                            Enviar mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

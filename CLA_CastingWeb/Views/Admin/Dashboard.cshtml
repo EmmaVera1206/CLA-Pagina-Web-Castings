@@ -1,0 +1,181 @@
+﻿@model IEnumerable<CLA_CastingWeb.Models.CastingCall>
+
+@{
+    ViewData["Title"] = "Panel de Administración";
+}
+
+<section class="section-padding">
+    <div class="container">
+        <div class="mb-4">
+            <p class="section-kicker">Administración</p>
+            <h1 class="section-title">Panel de Administración</h1>
+            <p class="text-muted">
+                Gestiona castings, actores registrados, mensajes de contacto y próximas postulaciones.
+            </p>
+        </div>
+
+        <partial name="_TempDataMessages" />
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4 col-lg-2">
+                <div class="info-card text-center">
+                    <h3 class="text-gold">@ViewBag.TotalCastings</h3>
+                    <p class="mb-0">Castings</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="info-card text-center">
+                    <h3 class="text-gold">@ViewBag.CastingsPublicados</h3>
+                    <p class="mb-0">Publicados</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="info-card text-center">
+                    <h3 class="text-gold">@ViewBag.TotalActores</h3>
+                    <p class="mb-0">Actores</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="info-card text-center">
+                    <h3 class="text-gold">@ViewBag.ActoresActivos</h3>
+                    <p class="mb-0">Activos</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="info-card text-center">
+                    <h3 class="text-gold">@ViewBag.TotalMensajes</h3>
+                    <p class="mb-0">Mensajes</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="info-card text-center">
+                    <h3 class="text-gold">@ViewBag.MensajesNoLeidos</h3>
+                    <p class="mb-0">No leídos</p>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="info-card text-center">
+                        <h3 class="text-gold">@ViewBag.TotalPostulaciones</h3>
+                        <p class="mb-0">Postulaciones totales</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="info-card text-center">
+                        <h3 class="text-gold">@ViewBag.PostulacionesPendientes</h3>
+                        <p class="mb-0">Postulaciones pendientes</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-6 col-lg-3">
+                <div class="dark-card">
+                    <h4 class="text-gold">Castings</h4>
+                    <p>Crear, editar, publicar o cerrar convocatorias.</p>
+                    <a asp-controller="Admin" asp-action="Castings" class="btn btn-cla-primary">
+                        Gestionar
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dark-card">
+                    <h4 class="text-gold">Postulaciones</h4>
+                    <p>Revisar aplicaciones enviadas por los actores.</p>
+                    <a asp-controller="Admin" asp-action="Applications" class="btn btn-cla-primary">
+                        Revisar
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dark-card">
+                    <h4 class="text-gold">Actores</h4>
+                    <p>Consultar perfiles registrados y estados.</p>
+                    <a asp-controller="Admin" asp-action="Actors" class="btn btn-cla-primary">
+                        Ver actores
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dark-card">
+                    <h4 class="text-gold">Mensajes</h4>
+                    <p>Revisar mensajes recibidos desde contacto.</p>
+                    <a asp-controller="Admin" asp-action="Messages" class="btn btn-cla-primary">
+                        Ver mensajes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+                <h3 class="mb-0">Castings recientes</h3>
+
+                <a asp-controller="Admin" asp-action="CreateCasting" class="btn btn-cla-primary">
+                    Nuevo casting
+                </a>
+            </div>
+
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Título</th>
+                                <th>Capítulo</th>
+                                <th>Estado</th>
+                                <th>Publicado</th>
+                                <th>Fecha creación</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var casting in Model)
+                            {
+                                <tr>
+                                    <td>@casting.Titulo</td>
+                                    <td>@(casting.Capitulo ?? "Sin capítulo")</td>
+                                    <td>@casting.EstadoCasting</td>
+                                    <td>@(casting.Publicado ? "Sí" : "No")</td>
+                                    <td>@casting.FechaCreacion.ToString("dd/MM/yyyy")</td>
+                                    <td class="text-end">
+                                        <a asp-controller="Admin" asp-action="EditCasting" asp-route-id="@casting.Id" class="btn btn-sm btn-outline-dark">
+                                            Editar
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted mb-0">
+                    Todavía no hay castings registrados.
+                </p>
+            }
+        </div>
+    </div>
+</section>

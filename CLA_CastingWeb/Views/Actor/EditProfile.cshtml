@@ -1,0 +1,309 @@
+﻿@model CLA_CastingWeb.ViewModels.ActorProfileViewModel
+
+@{
+    ViewData["Title"] = "Editar perfil";
+}
+
+<section class="section-padding">
+    <div class="container">
+        <div class="mb-4">
+            <p class="section-kicker">Perfil del actor</p>
+            <h1 class="section-title">Completar información de casting</h1>
+            <p class="text-muted">
+                Llena tu información para que producción pueda revisar tu perfil.
+            </p>
+        </div>
+
+        @if (TempData["InfoMessage"] != null)
+        {
+            <div class="alert alert-info">
+                @TempData["InfoMessage"]
+            </div>
+        }
+
+        <form asp-action="EditProfile" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="info-card mb-4">
+                <h3>Datos personales</h3>
+
+                <div class="row mt-3">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="NombreCompleto" class="form-label">Nombre completo</label>
+                        <input asp-for="NombreCompleto" class="form-control" />
+                        <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="Edad" class="form-label">Edad</label>
+                        <input asp-for="Edad" class="form-control" type="number" />
+                        <span asp-validation-for="Edad" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="FechaNacimiento" class="form-label">Fecha de nacimiento</label>
+                        <input asp-for="FechaNacimiento" class="form-control" type="date" />
+                        <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Telefono" class="form-label">Teléfono</label>
+                        <input asp-for="Telefono" class="form-control" />
+                        <span asp-validation-for="Telefono" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Correo" class="form-label">Correo electrónico</label>
+                        <input asp-for="Correo" class="form-control" />
+                        <span asp-validation-for="Correo" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-2 mb-3">
+                        <label asp-for="Ciudad" class="form-label">Ciudad</label>
+                        <input asp-for="Ciudad" class="form-control" />
+                        <span asp-validation-for="Ciudad" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-2 mb-3">
+                        <label asp-for="Estado" class="form-label">Estado</label>
+                        <input asp-for="Estado" class="form-control" />
+                        <span asp-validation-for="Estado" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card mb-4">
+                <h3>Datos físicos</h3>
+
+                <div class="row mt-3">
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="Estatura" class="form-label">Estatura</label>
+                        <input asp-for="Estatura" class="form-control" placeholder="Ej. 1.75 m" />
+                        <span asp-validation-for="Estatura" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="Complexion" class="form-label">Complexión</label>
+                        <input asp-for="Complexion" class="form-control" placeholder="Delgada, media, robusta..." />
+                        <span asp-validation-for="Complexion" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="ColorOjos" class="form-label">Color de ojos</label>
+                        <input asp-for="ColorOjos" class="form-control" />
+                        <span asp-validation-for="ColorOjos" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="ColorCabello" class="form-label">Color de cabello</label>
+                        <input asp-for="ColorCabello" class="form-control" />
+                        <span asp-validation-for="ColorCabello" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card mb-4">
+                <h3>Experiencia y habilidades</h3>
+
+                <div class="form-check form-switch mt-3 mb-3">
+                    <input asp-for="TieneExperiencia" class="form-check-input" />
+                    <label asp-for="TieneExperiencia" class="form-check-label">
+                        Tengo experiencia en actuación
+                    </label>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DescripcionExperiencia" class="form-label">Descripción de experiencia</label>
+                    <textarea asp-for="DescripcionExperiencia" class="form-control" rows="4"
+                              placeholder="Describe si has participado en teatro, televisión, comerciales, videos, cortometrajes, etc."></textarea>
+                    <span asp-validation-for="DescripcionExperiencia" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Habilidades" class="form-label">Habilidades</label>
+                    <textarea asp-for="Habilidades" class="form-control" rows="3"
+                              placeholder="Actuación, canto, improvisación, baile, conducción, deportes, etc."></textarea>
+                    <span asp-validation-for="Habilidades" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="RedesSociales" class="form-label">Redes sociales</label>
+                    <textarea asp-for="RedesSociales" class="form-control" rows="2"
+                              placeholder="Instagram, TikTok, Facebook, YouTube, etc."></textarea>
+                    <span asp-validation-for="RedesSociales" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DisponibilidadHorario" class="form-label">Disponibilidad de horario</label>
+                    <textarea asp-for="DisponibilidadHorario" class="form-control" rows="2"
+                              placeholder="Ej. Disponible fines de semana, mañanas, tardes, horario flexible..."></textarea>
+                    <span asp-validation-for="DisponibilidadHorario" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="info-card mb-4">
+                <h3>Habilidades especiales y disposición</h3>
+
+                <div class="row mt-3">
+                    <div class="col-md-4 mb-3">
+                        <div class="form-check">
+                            <input asp-for="SabeConducirAuto" class="form-check-input" />
+                            <label asp-for="SabeConducirAuto" class="form-check-label">
+                                Sé conducir auto
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="form-check">
+                            <input asp-for="SabeConducirMoto" class="form-check-input" />
+                            <label asp-for="SabeConducirMoto" class="form-check-label">
+                                Sé conducir moto
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="form-check">
+                            <input asp-for="SabeAndarBici" class="form-check-input" />
+                            <label asp-for="SabeAndarBici" class="form-check-label">
+                                Sé andar en bicicleta
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="form-check">
+                            <input asp-for="SabeUsarPatines" class="form-check-input" />
+                            <label asp-for="SabeUsarPatines" class="form-check-label">
+                                Sé usar patines
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="form-check">
+                            <input asp-for="AceptaEscenasBeso" class="form-check-input" />
+                            <label asp-for="AceptaEscenasBeso" class="form-check-label">
+                                Acepto escenas de beso
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card mb-4">
+                <h3>Material de casting</h3>
+
+                <p class="text-muted">
+                    Puedes subir tus archivos directamente. También puedes pegar un enlace externo si ya tienes el material en Drive, YouTube, Vimeo u otra plataforma.
+                </p>
+
+                <div class="row mt-3">
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="FotoRostroFile" class="form-label">Subir foto de rostro</label>
+                        <input asp-for="FotoRostroFile" class="form-control" type="file" accept=".jpg,.jpeg,.png,.webp" />
+                        <span asp-validation-for="FotoRostroFile" class="text-danger"></span>
+                        <small class="text-muted">Formatos permitidos: JPG, JPEG, PNG, WEBP. Máximo 5 MB.</small>
+
+                        @if (!string.IsNullOrEmpty(Model.FotoRostroUrl))
+                        {
+                            <div class="mt-2">
+                                <a href="@Model.FotoRostroUrl" target="_blank">Ver archivo actual</a>
+                            </div>
+                        }
+
+                        <div class="mt-3">
+                            <label asp-for="FotoRostroUrl" class="form-label">O pegar link de foto de rostro</label>
+                            <input asp-for="FotoRostroUrl" class="form-control" placeholder="https://..." />
+                            <span asp-validation-for="FotoRostroUrl" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="FotoCuerpoFile" class="form-label">Subir foto de cuerpo completo</label>
+                        <input asp-for="FotoCuerpoFile" class="form-control" type="file" accept=".jpg,.jpeg,.png,.webp" />
+                        <span asp-validation-for="FotoCuerpoFile" class="text-danger"></span>
+                        <small class="text-muted">Formatos permitidos: JPG, JPEG, PNG, WEBP. Máximo 5 MB.</small>
+
+                        @if (!string.IsNullOrEmpty(Model.FotoCuerpoUrl))
+                        {
+                            <div class="mt-2">
+                                <a href="@Model.FotoCuerpoUrl" target="_blank">Ver archivo actual</a>
+                            </div>
+                        }
+
+                        <div class="mt-3">
+                            <label asp-for="FotoCuerpoUrl" class="form-label">O pegar link de foto de cuerpo completo</label>
+                            <input asp-for="FotoCuerpoUrl" class="form-control" placeholder="https://..." />
+                            <span asp-validation-for="FotoCuerpoUrl" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="CvArtisticoFile" class="form-label">Subir CV artístico</label>
+                        <input asp-for="CvArtisticoFile" class="form-control" type="file" accept=".pdf" />
+                        <span asp-validation-for="CvArtisticoFile" class="text-danger"></span>
+                        <small class="text-muted">Formato permitido: PDF. Máximo 10 MB.</small>
+
+                        @if (!string.IsNullOrEmpty(Model.CvArtisticoUrl))
+                        {
+                            <div class="mt-2">
+                                <a href="@Model.CvArtisticoUrl" target="_blank">Ver CV actual</a>
+                            </div>
+                        }
+
+                        <div class="mt-3">
+                            <label asp-for="CvArtisticoUrl" class="form-label">O pegar link de CV artístico</label>
+                            <input asp-for="CvArtisticoUrl" class="form-control" placeholder="https://..." />
+                            <span asp-validation-for="CvArtisticoUrl" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="VideoPresentacionUrl" class="form-label">Video de presentación</label>
+                        <input asp-for="VideoPresentacionUrl" class="form-control" placeholder="YouTube, Drive, Vimeo..." />
+                        <span asp-validation-for="VideoPresentacionUrl" class="text-danger"></span>
+                        <small class="text-muted">Recomendado como enlace externo para evitar archivos pesados.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dark-card mb-4">
+                <h3 class="text-gold">Formulario externo de Airtable</h3>
+
+                <p>
+                    Si producción te proporcionó el formulario externo, contéstalo y después marca esta casilla.
+                    Este paso puede ser requerido para quedar registrado en la base de datos externa de talentos.
+                </p>
+
+                <a href="https://airtable.com/applVRBgc0y2VTD6j/paguvXjPy7vdBOWGM/form" target="_blank" class="btn btn-cla-primary mb-3">
+                    Abrir formulario externo
+                </a>
+
+                <div class="form-check">
+                    <input asp-for="AirtableCompletado" class="form-check-input" />
+                    <label asp-for="AirtableCompletado" class="form-check-label">
+                        Confirmo que ya completé el formulario externo de Airtable
+                    </label>
+                </div>
+            </div>
+
+            <div class="d-flex gap-3 flex-wrap">
+                <button type="submit" class="btn btn-cla-primary">
+                    Guardar perfil
+                </button>
+
+                <a asp-controller="Actor" asp-action="Dashboard" class="btn btn-cla-outline">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

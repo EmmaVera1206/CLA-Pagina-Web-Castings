@@ -1,0 +1,229 @@
+﻿@model CLA_CastingWeb.Models.CastingApplication
+
+@{
+    ViewData["Title"] = "Detalle de postulación";
+}
+
+<section class="section-padding">
+    <div class="container">
+        <div class="mb-4">
+            <p class="section-kicker">Revisión de postulación</p>
+            <h1 class="section-title">@Model.ActorProfile?.NombreCompleto</h1>
+            <p class="text-muted">
+                Revisa el perfil del actor y actualiza el estado de su aplicación.
+            </p>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="dark-card">
+                    <h4 class="text-gold">Datos de la postulación</h4>
+
+                    <p><strong>Casting:</strong> @Model.CastingCall?.Titulo</p>
+                    <p><strong>Estado actual:</strong> @Model.Estado</p>
+                    <p><strong>Fecha postulación:</strong> @Model.FechaPostulacion.ToString("dd/MM/yyyy HH:mm")</p>
+                    <p><strong>Fecha revisión:</strong> @(Model.FechaRevision?.ToString("dd/MM/yyyy HH:mm") ?? "Sin revisar")</p>
+                    <p class="mb-0"><strong>Revisado por:</strong> @(Model.RevisadoPorAdmin?.Email ?? "Sin revisar")</p>
+                </div>
+
+                <div class="info-card mt-4">
+                    <h4>Actualizar estado</h4>
+
+                    <form asp-controller="Admin" asp-action="ReviewApplication" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" name="ApplicationId" value="@Model.Id" />
+
+                        <div class="mb-3">
+                            <label class="form-label">Estado</label>
+                            <select name="Estado" class="form-select">
+                                <option value="1" selected="@(Model.Estado == CLA_CastingWeb.Enums.ApplicationStatus.Pendiente)">Pendiente</option>
+                                <option value="2" selected="@(Model.Estado == CLA_CastingWeb.Enums.ApplicationStatus.EnRevision)">En revisión</option>
+                                <option value="3" selected="@(Model.Estado == CLA_CastingWeb.Enums.ApplicationStatus.Aceptada)">Aceptada</option>
+                                <option value="4" selected="@(Model.Estado == CLA_CastingWeb.Enums.ApplicationStatus.Rechazada)">Rechazada</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mensaje para el actor</label>
+                            <textarea name="MensajeAdministrador" class="form-control" rows="5">@Model.MensajeAdministrador</textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-cla-primary w-100">
+                            Guardar revisión
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="info-card mb-4">
+                    <h3>Información del casting</h3>
+
+                    <p><strong>Título:</strong> @Model.CastingCall?.Titulo</p>
+                    <p><strong>Capítulo:</strong> @(Model.CastingCall?.Capitulo ?? "Sin capítulo")</p>
+                    <p><strong>Perfil buscado:</strong></p>
+                    <p>@(Model.CastingCall?.PerfilBuscado ?? "No especificado")</p>
+                </div>
+
+                <div class="info-card mb-4">
+                    <h3>Datos personales del actor</h3>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <p><strong>Nombre:</strong> @Model.ActorProfile?.NombreCompleto</p>
+                            <p><strong>Edad:</strong> @Model.ActorProfile?.Edad</p>
+                            <p><strong>Fecha nacimiento:</strong> @Model.ActorProfile?.FechaNacimiento.ToString("dd/MM/yyyy")</p>
+                            <p><strong>Teléfono:</strong> @Model.ActorProfile?.Telefono</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <p><strong>Correo:</strong> @Model.ActorProfile?.Correo</p>
+                            <p><strong>Ciudad:</strong> @Model.ActorProfile?.Ciudad</p>
+                            <p><strong>Estado:</strong> @Model.ActorProfile?.Estado</p>
+                            <p><strong>Airtable:</strong> @(Model.ActorProfile?.AirtableCompletado == true ? "Completado" : "Pendiente")</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card mb-4">
+                    <h3>Datos físicos</h3>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <p><strong>Estatura:</strong> @(Model.ActorProfile?.Estatura ?? "No especificado")</p>
+                            <p><strong>Complexión:</strong> @(Model.ActorProfile?.Complexion ?? "No especificado")</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <p><strong>Color de ojos:</strong> @(Model.ActorProfile?.ColorOjos ?? "No especificado")</p>
+                            <p><strong>Color de cabello:</strong> @(Model.ActorProfile?.ColorCabello ?? "No especificado")</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card mb-4">
+                    <h3>Experiencia y habilidades</h3>
+
+                    <p><strong>Experiencia:</strong> @(Model.ActorProfile?.TieneExperiencia == true ? "Sí" : "No")</p>
+
+                    <p>
+                        <strong>Descripción de experiencia:</strong><br />
+                        @(string.IsNullOrEmpty(Model.ActorProfile?.DescripcionExperiencia) ? "No especificado" : Model.ActorProfile.DescripcionExperiencia)
+                    </p>
+
+                    <p>
+                        <strong>Habilidades:</strong><br />
+                        @(string.IsNullOrEmpty(Model.ActorProfile?.Habilidades) ? "No especificado" : Model.ActorProfile.Habilidades)
+                    </p>
+
+                    <p>
+                        <strong>Disponibilidad:</strong><br />
+                        @(string.IsNullOrEmpty(Model.ActorProfile?.DisponibilidadHorario) ? "No especificado" : Model.ActorProfile.DisponibilidadHorario)
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Material del actor</h3>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <p><strong>Foto rostro:</strong></p>
+
+                            @if (!string.IsNullOrEmpty(Model.ActorProfile?.FotoRostroUrl))
+                            {
+                                if (Model.ActorProfile.FotoRostroUrl.EndsWith(".jpg") ||
+                                Model.ActorProfile.FotoRostroUrl.EndsWith(".jpeg") ||
+                                Model.ActorProfile.FotoRostroUrl.EndsWith(".png") ||
+                                Model.ActorProfile.FotoRostroUrl.EndsWith(".webp"))
+                                {
+                                    <img src="@Model.ActorProfile.FotoRostroUrl" alt="Foto de rostro" class="profile-material-img mt-2" />
+                                }
+
+                                <a href="@Model.ActorProfile.FotoRostroUrl" target="_blank" class="d-block">Ver archivo</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">No agregado</span>
+                            }
+                        </div>
+
+                        <div class="col-md-6">
+                            <p><strong>Foto cuerpo completo:</strong></p>
+
+                            @if (!string.IsNullOrEmpty(Model.ActorProfile?.FotoCuerpoUrl))
+                            {
+                                if (Model.ActorProfile.FotoCuerpoUrl.EndsWith(".jpg") ||
+                                Model.ActorProfile.FotoCuerpoUrl.EndsWith(".jpeg") ||
+                                Model.ActorProfile.FotoCuerpoUrl.EndsWith(".png") ||
+                                Model.ActorProfile.FotoCuerpoUrl.EndsWith(".webp"))
+                                {
+                                    <img src="@Model.ActorProfile.FotoCuerpoUrl" alt="Foto de cuerpo completo" class="profile-material-img mt-2" />
+                                }
+
+                                <a href="@Model.ActorProfile.FotoCuerpoUrl" target="_blank" class="d-block">Ver archivo</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">No agregado</span>
+                            }
+                        </div>
+
+                        <div class="col-md-6">
+                            <p><strong>Video presentación:</strong></p>
+
+                            @if (!string.IsNullOrEmpty(Model.ActorProfile?.VideoPresentacionUrl))
+                            {
+                                <a href="@Model.ActorProfile.VideoPresentacionUrl" target="_blank">Ver video</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">No agregado</span>
+                            }
+                        </div>
+
+                        <div class="col-md-6">
+                            <p><strong>CV artístico:</strong></p>
+
+                            @if (!string.IsNullOrEmpty(Model.ActorProfile?.CvArtisticoUrl))
+                            {
+                                <a href="@Model.ActorProfile.CvArtisticoUrl" target="_blank">Ver CV</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">No agregado</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-3 flex-wrap">
+            <a asp-controller="Admin" asp-action="Applications" class="btn btn-cla-outline">
+                Volver a postulaciones
+            </a>
+
+            @if (Model.ActorProfile != null)
+            {
+                <a asp-controller="Admin" asp-action="ActorDetails" asp-route-id="@Model.ActorProfile.Id" class="btn btn-cla-primary">
+                    Ver perfil completo
+                </a>
+            }
+        </div>
+    </div>
+</section>

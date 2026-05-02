@@ -1,0 +1,106 @@
+﻿@model CLA_CastingWeb.Models.CastingCall
+
+<div class="info-card mb-4">
+    <h3>Información principal</h3>
+
+    <div class="row mt-3">
+        <div class="col-md-8 mb-3">
+            <label asp-for="Titulo" class="form-label">Título del casting</label>
+            <input asp-for="Titulo" class="form-control" />
+            <span asp-validation-for="Titulo" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label asp-for="Capitulo" class="form-label">Capítulo</label>
+            <input asp-for="Capitulo" class="form-control" placeholder="Ej. Capítulo familiar" />
+            <span asp-validation-for="Capitulo" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 mb-3">
+            <label asp-for="Descripcion" class="form-label">Descripción</label>
+            <textarea asp-for="Descripcion" class="form-control" rows="5"></textarea>
+            <span asp-validation-for="Descripcion" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="info-card mb-4">
+    <h3>Detalles de producción</h3>
+
+    <div class="row mt-3">
+        <div class="col-md-4 mb-3">
+            <label asp-for="FechaGrabacion" class="form-label">Fecha de grabación</label>
+            <input asp-for="FechaGrabacion" class="form-control" type="date" />
+            <span asp-validation-for="FechaGrabacion" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label asp-for="FechaLimitePostulacion" class="form-label">Fecha límite de postulación</label>
+            <input asp-for="FechaLimitePostulacion" class="form-control" type="date" />
+            <span asp-validation-for="FechaLimitePostulacion" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label asp-for="LugarGrabacion" class="form-label">Lugar de grabación</label>
+            <input asp-for="LugarGrabacion" class="form-control" placeholder="Monterrey, Nuevo León" />
+            <span asp-validation-for="LugarGrabacion" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="info-card mb-4">
+    <h3>Perfil buscado</h3>
+
+    <div class="row mt-3">
+        <div class="col-md-3 mb-3">
+            <label asp-for="EdadMinima" class="form-label">Edad mínima</label>
+            <input asp-for="EdadMinima" class="form-control" type="number" />
+            <span asp-validation-for="EdadMinima" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label asp-for="EdadMaxima" class="form-label">Edad máxima</label>
+            <input asp-for="EdadMaxima" class="form-control" type="number" />
+            <span asp-validation-for="EdadMaxima" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="GeneroBuscado" class="form-label">Género buscado</label>
+            <input asp-for="GeneroBuscado" class="form-control" placeholder="Indistinto, masculino, femenino..." />
+            <span asp-validation-for="GeneroBuscado" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 mb-3">
+            <label asp-for="PerfilBuscado" class="form-label">Descripción del perfil buscado</label>
+            <textarea asp-for="PerfilBuscado" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="PerfilBuscado" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 mb-3">
+            <label asp-for="Requisitos" class="form-label">Requisitos específicos</label>
+            <textarea asp-for="Requisitos" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Requisitos" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="dark-card">
+    <h3 class="text-gold">Estado y publicación</h3>
+
+    <div class="row mt-3">
+        <div class="col-md-6 mb-3">
+            <label asp-for="EstadoCasting" class="form-label">Estado del casting</label>
+            <select asp-for="EstadoCasting" class="form-select" asp-items="Html.GetEnumSelectList<CLA_CastingWeb.Enums.CastingStatus>()"></select>
+            <span asp-validation-for="EstadoCasting" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3 d-flex align-items-center">
+            <div class="form-check form-switch mt-4">
+                <input asp-for="Publicado" class="form-check-input" />
+                <label asp-for="Publicado" class="form-check-label">
+                    Publicar casting en la página pública
+                </label>
+            </div>
+        </div>
+    </div>
+</div>

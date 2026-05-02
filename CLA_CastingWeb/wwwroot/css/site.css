@@ -1,0 +1,261 @@
+:root {
+    --cla-dark: #101010;
+    --cla-dark-soft: #1b1b1b;
+    --cla-gold: #c9a646;
+    --cla-gold-soft: #e0c36a;
+    --cla-wine: #6f1d1b;
+    --cla-light: #f8f5ef;
+    --cla-muted: #b5b5b5;
+}
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin: 0;
+    color: #222;
+    background-color: var(--cla-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+.text-gold {
+    color: var(--cla-gold);
+}
+
+.bg-cla-dark {
+    background-color: var(--cla-dark);
+}
+
+.btn-cla-primary {
+    background-color: var(--cla-gold);
+    color: #111;
+    border: none;
+    font-weight: 600;
+    padding: 0.75rem 1.2rem;
+    border-radius: 8px;
+}
+
+    .btn-cla-primary:hover {
+        background-color: var(--cla-gold-soft);
+        color: #111;
+    }
+
+.btn-cla-outline {
+    border: 1px solid var(--cla-gold);
+    color: var(--cla-gold);
+    padding: 0.75rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+    .btn-cla-outline:hover {
+        background-color: var(--cla-gold);
+        color: #111;
+    }
+
+.hero-section {
+    min-height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.50), rgba(0,0,0,0.50)), url('/images/cla-hero.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: clamp(2.4rem, 5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.hero-subtitle {
+    color: #ddd;
+    font-size: 1.2rem;
+    max-width: 750px;
+}
+
+.section-padding {
+    padding: 5rem 0;
+}
+
+.section-title {
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 1rem;
+}
+
+.section-kicker {
+    color: var(--cla-gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.info-card {
+    background: white;
+    border-radius: 18px;
+    padding: 2rem;
+    height: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.alert {
+    border-radius: 14px;
+}
+
+.navbar-brand {
+    letter-spacing: 0.3px;
+}
+
+.card-hover {
+    transition: all 0.2s ease-in-out;
+}
+
+    .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 35px rgba(0,0,0,0.12);
+    }
+
+.profile-warning-box {
+    border-left: 5px solid var(--cla-gold);
+    background-color: #fff8e1;
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+.small-muted {
+    color: var(--cla-muted);
+    font-size: 0.9rem;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.dark-card {
+    background: var(--cla-dark-soft);
+    color: white;
+    border-radius: 18px;
+    padding: 2rem;
+    height: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.casting-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.05);
+    height: 100%;
+}
+
+.casting-card-body {
+    padding: 1.5rem;
+}
+
+.badge-cla {
+    background-color: var(--cla-wine);
+    color: white;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+}
+
+.footer-cla {
+    background-color: var(--cla-dark);
+    color: #ddd;
+    padding: 2rem 0;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 0.75rem;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--cla-gold);
+        box-shadow: 0 0 0 0.2rem rgba(201,166,70,0.25);
+    }
+
+.status-pending {
+    background-color: #f7c948;
+    color: #111;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-review {
+    background-color: #7dd3fc;
+    color: #111;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-accepted {
+    background-color: #22c55e;
+    color: white;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-rejected {
+    background-color: #ef4444;
+    color: white;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.table thead th {
+    color: #444;
+    font-weight: 700;
+    border-bottom: 2px solid rgba(0,0,0,0.08);
+}
+
+.admin-action-bar {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.profile-material-img {
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+.file-help-box {
+    background-color: #fff8e1;
+    border-left: 5px solid var(--cla-gold);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-top: 1rem;
+}

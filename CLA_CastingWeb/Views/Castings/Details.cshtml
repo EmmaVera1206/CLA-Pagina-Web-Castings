@@ -1,0 +1,191 @@
+﻿@model CLA_CastingWeb.Models.CastingCall
+
+@{
+    ViewData["Title"] = Model.Titulo;
+
+    bool hasApplied = ViewBag.HasApplied ?? false;
+    bool canApply = ViewBag.CanApply ?? false;
+    string? applicationStatus = ViewBag.ApplicationStatus as string;
+}
+
+<section class="section-padding">
+    <div class="container">
+
+        <partial name="_TempDataMessages" />
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["ErrorMessage"]
+            </div>
+        }
+
+        @if (TempData["InfoMessage"] != null)
+        {
+            <div class="alert alert-info">
+                @TempData["InfoMessage"]
+            </div>
+        }
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <p class="section-kicker">Detalle de casting</p>
+
+                <h1 class="section-title">
+                    @Model.Titulo
+                </h1>
+
+                <span class="badge-cla">@Model.EstadoCasting</span>
+
+                <div class="info-card mt-4">
+                    <h3>Descripción</h3>
+                    <p>@Model.Descripcion</p>
+
+                    @if (!string.IsNullOrEmpty(Model.PerfilBuscado))
+                    {
+                        <h4 class="mt-4">Perfil buscado</h4>
+                        <p>@Model.PerfilBuscado</p>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.Requisitos))
+                    {
+                        <h4 class="mt-4">Requisitos específicos</h4>
+                        <p>@Model.Requisitos</p>
+                    }
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="dark-card">
+                    <h3 class="text-gold">Información del casting</h3>
+
+                    @if (!string.IsNullOrEmpty(Model.Capitulo))
+                    {
+                        <p class="mt-3 mb-2">
+                            <strong>Capítulo:</strong> @Model.Capitulo
+                        </p>
+                    }
+
+                    @if (Model.FechaGrabacion != null)
+                    {
+                        <p class="mb-2">
+                            <strong>Fecha de grabación:</strong> @Model.FechaGrabacion?.ToString("dd/MM/yyyy")
+                        </p>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.LugarGrabacion))
+                    {
+                        <p class="mb-2">
+                            <strong>Lugar:</strong> @Model.LugarGrabacion
+                        </p>
+                    }
+
+                    @if (Model.FechaLimitePostulacion != null)
+                    {
+                        <p class="mb-2">
+                            <strong>Fecha límite:</strong> @Model.FechaLimitePostulacion?.ToString("dd/MM/yyyy")
+                        </p>
+                    }
+
+                    @if (Model.EdadMinima != null || Model.EdadMaxima != null)
+                    {
+                        <p class="mb-2">
+                            <strong>Edad:</strong> @Model.EdadMinima - @Model.EdadMaxima años
+                        </p>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.GeneroBuscado))
+                    {
+                        <p class="mb-2">
+                            <strong>Género buscado:</strong> @Model.GeneroBuscado
+                        </p>
+                    }
+
+                    <hr />
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Actor"))
+                    {
+                        if (hasApplied)
+                        {
+                            <div class="alert alert-info">
+                                Ya te postulaste a este casting.
+                                <br />
+                                <strong>Estado:</strong> @applicationStatus
+                            </div>
+
+                            <a asp-controller="Actor" asp-action="MyApplications" class="btn btn-cla-primary w-100">
+                                Ver mis postulaciones
+                            </a>
+                        }
+                        else if (canApply && Model.EstadoCasting == CLA_CastingWeb.Enums.CastingStatus.Abierto)
+                        {
+                            <form asp-controller="Castings" asp-action="Apply" asp-route-id="@Model.Id" method="post">
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit" class="btn btn-cla-primary w-100"
+                                        onclick="return confirm('¿Seguro que deseas postularte a este casting?');">
+                                    Postularme a este casting
+                                </button>
+                            </form>
+                        }
+                        else if (canApply && Model.EstadoCasting != CLA_CastingWeb.Enums.CastingStatus.Abierto)
+                        {
+                            <div class="alert alert-warning">
+                                Este casting no se encuentra abierto para postulaciones.
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning">
+                                Para postularte necesitas completar tu perfil de actor.
+                            </div>
+
+                            <a asp-controller="Actor" asp-action="IncompleteProfile" class="btn btn-cla-primary w-100">
+                                Completar mi perfil
+                            </a>
+                        }
+                    }
+                    else if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Admin" asp-action="ApplicationsByCasting" asp-route-id="@Model.Id" class="btn btn-cla-primary w-100">
+                            Ver postulaciones
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-area="Identity"
+                           asp-page="/Account/Register"
+                           asp-route-returnUrl="/Actor/EditProfile"
+                           class="btn btn-cla-primary w-100">
+                            Registrarme para postularme
+                        </a>
+
+                        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-cla-outline w-100 mt-3">
+                            Ya tengo cuenta
+                        </a>
+                    }
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Admin" asp-action="Castings" class="btn btn-cla-outline w-100 mt-3">
+                            Volver a gestión de castings
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Castings" asp-action="Index" class="btn btn-cla-outline w-100 mt-3">
+                            Volver a castings
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

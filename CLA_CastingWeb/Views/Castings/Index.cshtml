@@ -1,0 +1,70 @@
+﻿@model IEnumerable<CLA_CastingWeb.Models.CastingCall>
+
+@{
+    ViewData["Title"] = "Castings disponibles";
+}
+
+<section class="section-padding">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="section-kicker">Convocatorias oficiales</p>
+            <h1 class="section-title">Castings disponibles</h1>
+            <p class="text-muted">
+                Consulta las convocatorias abiertas para próximos capítulos.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            @if (Model.Any())
+            {
+                foreach (var casting in Model)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="casting-card">
+                            <div class="casting-card-body">
+                                <span class="badge-cla">@casting.EstadoCasting</span>
+
+                                <h3 class="mt-3">@casting.Titulo</h3>
+
+                                @if (!string.IsNullOrEmpty(casting.Capitulo))
+                                {
+                                    <p class="text-muted mb-1">
+                                        <strong>Capítulo:</strong> @casting.Capitulo
+                                    </p>
+                                }
+
+                                @if (casting.FechaLimitePostulacion != null)
+                                {
+                                    <p class="text-muted mb-1">
+                                        <strong>Fecha límite:</strong> @casting.FechaLimitePostulacion?.ToString("dd/MM/yyyy")
+                                    </p>
+                                }
+
+                        <p class="text-muted mt-3">
+                            @(casting.Descripcion.Length > 130
+                                                        ? casting.Descripcion.Substring(0, 130) + "..."
+                                                        : casting.Descripcion)
+                        </p>
+
+                                <a asp-controller="Castings" asp-action="Details" asp-route-id="@casting.Id" class="btn btn-cla-primary">
+                                    Ver detalles
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                        }
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="info-card text-center">
+                        <h3>No hay castings publicados por el momento</h3>
+                        <p class="text-muted">
+                            Vuelve pronto para consultar nuevas convocatorias.
+                        </p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

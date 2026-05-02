@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Perfil incompleto";
+}
+
+<section class="section-padding">
+    <div class="container">
+        <div class="info-card text-center">
+            <p class="section-kicker">Perfil requerido</p>
+
+            <h1 class="section-title">
+                Completa tu perfil de actor
+            </h1>
+
+            <p class="text-muted">
+                Para poder postularte a un casting, primero necesitamos que completes tu información personal,
+                datos físicos, experiencia, habilidades y material de presentación.
+            </p>
+
+            <div class="row g-4 mt-4 text-start">
+                <div class="col-md-4">
+                    <div class="dark-card">
+                        <h4 class="text-gold">1. Datos personales</h4>
+                        <p>Nombre, edad, teléfono, correo, ciudad y estado.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="dark-card">
+                        <h4 class="text-gold">2. Perfil artístico</h4>
+                        <p>Experiencia, habilidades, disponibilidad y redes sociales.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="dark-card">
+                        <h4 class="text-gold">3. Material</h4>
+                        <p>Fotografías, video de presentación y CV artístico si cuentas con uno.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 d-flex justify-content-center gap-3 flex-wrap">
+                <a asp-controller="Actor" asp-action="EditProfile" class="btn btn-cla-primary">
+                    Completar mi perfil
+                </a>
+
+                <a asp-controller="Actor" asp-action="Dashboard" class="btn btn-cla-outline">
+                    Volver a mi panel
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
